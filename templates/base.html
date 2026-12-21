@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}墨识 · 人机交互期末设计{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">墨</span>
+      <span class="brand-text">
+        <strong>墨识</strong>
+        <small>手写数字识别 · 图像分类工作台</small>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="/" class="{{ 'active' if active is not defined }}">首页</a>
+      <a href="/board" class="{{ 'active' if active == 'board' }}">手写多数字识别</a>
+      <a href="/classify" class="{{ 'active' if active == 'classify' }}">CIFAR-100 图像分类</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">人机交互期末设计 · Flask + PyTorch · 全连接网络 / LeNet-5</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

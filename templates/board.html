@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}手写多数字识别 · 墨识{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>手写多数字识别画板</h1>
+    <p>在画板上连续写下数字（如 32786），点击“识别数字”。系统先按连通域分割出每一位，再逐个送入全连接网络分类。</p>
+  </div>
+  <div class="flow">
+    <span>书写</span><i></i><span>二值化</span><i></i><span>连通域分割</span><i></i><span>28×28 归一化</span><i></i><span>全连接网络</span>
+  </div>
+</div>
+
+<div class="workspace">
+  <section class="card board-card">
+    <div class="toolbar">
+      <div class="tool-group" role="group" aria-label="画笔颜色">
+        <span class="tool-label">颜色</span>
+        <button class="swatch active" data-color="#1f2937" style="--c:#1f2937" title="墨黑"></button>
+        <button class="swatch" data-color="#1d4ed8" style="--c:#1d4ed8" title="靛蓝"></button>
+        <button class="swatch" data-color="#dc2626" style="--c:#dc2626" title="朱红"></button>
+        <button class="swatch" data-color="#059669" style="--c:#059669" title="墨绿"></button>
+        <button class="swatch" data-color="#7c3aed" style="--c:#7c3aed" title="紫"></button>
+      </div>
+
+      <div class="tool-group">
+        <span class="tool-label">粗细</span>
+        <input id="sizeSlider" type="range" min="4" max="26" value="10">
+        <span id="sizeValue" class="size-value">10</span>
+      </div>
+
+      <div class="tool-group">
+        <button id="btnEraser" class="btn btn-ghost btn-sm" title="橡皮">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8l9.2-9.2a2 2 0 0 1 2.8 0l5.2 5.2a2 2 0 0 1 0 2.8L13 20"/><path d="M18 13l-5-5"/></svg>
+          橡皮
+        </button>
+        <button id="btnUndo" class="btn btn-ghost btn-sm" title="撤销 (Ctrl+Z)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+          撤销
+        </button>
+        <button id="btnClear" class="btn btn-ghost btn-sm" title="清空画板">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>
+          清空
+        </button>
+      </div>
+
+      <button id="btnRecognize" class="btn btn-primary btn-recognize">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+        识别数字
+      </button>
+    </div>
+
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="bgCanvas"></canvas>
+      <canvas id="drawCanvas"></canvas>
+      <canvas id="overlayCanvas"></canvas>
+      <div class="canvas-hint" id="canvasHint">在此处用鼠标或触控书写数字</div>
+    </div>
+
+    <div class="board-foot">
+      <span>提示：数字之间尽量留出一点空隙，识别会按从左到右的顺序拼接结果。</span>
+      <span id="boardStatus" class="board-status">就绪</span>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card result-card">
+      <div class="card-title">
+        <h2>识别结果</h2>
+        <span id="resultCount" class="muted">0 位</span>
+      </div>
+      <div id="resultText" class="result-text">—</div>
+
+      <div id="digitList" class="digit-list">
+        <p class="empty-tip">识别后这里会显示每一位数字的置信度与模型输入预览。</p>
+      </div>
+    </section>
+
+    <section class="card tip-card">
+      <h2>模型说明</h2>
+      <ul>
+        <li>网络：全连接 784 → 512 → 256 → 128 → 10</li>
+        <li>输入：单通道 28×28，长边缩放到 20 像素并按质心居中</li>
+        <li>流程：二值化 → 连通域分割 → 逐位分类 → 左到右拼接</li>
+      </ul>
+    </section>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/board.js') }}"></script>
+{% endblock %}

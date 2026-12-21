@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}首页 · 墨识{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="badge">人机交互 · 期末设计</span>
+    <h1>让手写与图像，<br>都被模型读懂</h1>
+    <p class="hero-desc">一个基于 Flask 的人机交互工作台：在网页画板上写下任意长度的数字串，由全连接网络逐位识别；也可以上传图片，由 LeNet-5 完成 CIFAR-100 百类图像分类。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/board">开始手写识别</a>
+      <a class="btn btn-ghost" href="/classify">进入图像分类</a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="paper">
+      <span class="paper-num">3</span><span class="paper-num">2</span><span class="paper-num">7</span><span class="paper-num">8</span><span class="paper-num">6</span>
+      <div class="paper-result">→ 32786</div>
+    </div>
+  </div>
+</section>
+
+<section class="entry-grid">
+  <a class="entry-card" href="/board">
+    <div class="entry-icon icon-board">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+    </div>
+    <h2>手写多数字识别画板</h2>
+    <p>自由书写的画板界面，支持画笔颜色、粗细、橡皮、撤销与清空；提交后自动分割每个数字并逐位识别。</p>
+    <div class="entry-meta">
+      <span class="chip">全连接网络 784-512-256-128-10</span>
+      <span class="chip chip-ok">测试集 {{ '%.2f'|format(digit_acc * 100) ~ '%' if digit_ok and digit_acc else '待训练' }}</span>
+    </div>
+  </a>
+
+  <a class="entry-card" href="/classify">
+    <div class="entry-icon icon-classify">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+    </div>
+    <h2>CIFAR-100 图像分类</h2>
+    <p>上传本地图片或抽取测试集样本，LeNet-5 输出 100 个类别的概率分布与 Top-5 结果，并对照真实标签。</p>
+    <div class="entry-meta">
+      <span class="chip">LeNet-5 卷积网络</span>
+      <span class="chip chip-ok">测试集 {{ '%.2f'|format(lenet_acc * 100) ~ '%' if lenet_ok and lenet_acc else '待训练' }}</span>
+    </div>
+  </a>
+</section>
+
+<section class="feature-row">
+  <div class="feature">
+    <h3>界面设计原则</h3>
+    <p>一致性、即时反馈、防错与可恢复（撤销 / 清空）、清晰的信息层级与视觉反馈。</p>
+  </div>
+  <div class="feature">
+    <h3>MVC 分层</h3>
+    <p>Model 管网络与权重，View 管模板与样式，Controller 管路由与推理接口，职责清晰。</p>
+  </div>
+  <div class="feature">
+    <h3>可解释的可视化</h3>
+    <p>数字定位框、逐位置信度、28×28 模型输入预览，以及每类 Precision / Recall 评估图表。</p>
+  </div>
+</section>
+{% endblock %}

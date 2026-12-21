@@ -1,0 +1,8 @@
+Flask>=3.0
+torch>=2.0
+torchvision>=0.15
+opencv-python-headless
+numpy
+pillow
+matplotlib
+scikit-learn

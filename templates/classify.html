@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}CIFAR-100 图像分类 · 墨识{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>CIFAR-100 图像分类</h1>
+    <p>上传一张图片，或从 CIFAR-100 测试集随机抽取样本，由 LeNet-5 输出 100 个类别的概率分布与 Top-5 预测。</p>
+  </div>
+  <div class="flow">
+    <span>输入图片</span><i></i><span>缩放 32×32</span><i></i><span>LeNet-5</span><i></i><span>Top-5 概率</span>
+  </div>
+</div>
+
+<div class="workspace">
+  <section class="card board-card">
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <div class="drop-empty" id="dropEmpty">
+        <div class="drop-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+        </div>
+        <p><strong>点击选择图片</strong>，或把图片拖放到这里</p>
+        <span class="muted">支持 JPG / PNG / WEBP，建议使用 CIFAR-100 同类 32×32 尺寸的图片</span>
+      </div>
+      <div class="drop-preview" id="dropPreview" hidden>
+        <img id="previewImg" alt="待分类图片预览">
+      </div>
+    </div>
+
+    <div class="classify-actions">
+      <button id="btnPick" class="btn btn-ghost">选择本地图片</button>
+      <button id="btnSample" class="btn btn-ghost">随机测试集样本</button>
+      <button id="btnClassify" class="btn btn-primary" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+        开始分类
+      </button>
+    </div>
+    <div id="classifyStatus" class="board-status" style="margin-top:12px">请选择一张图片或抽取样本</div>
+  </section>
+
+  <aside class="side">
+    <section class="card result-card">
+      <div class="card-title">
+        <h2>分类结果</h2>
+        <span id="trueLabel" class="muted"></span>
+      </div>
+      <div id="top1Name" class="result-text result-word">—</div>
+      <div id="top1Prob" class="muted top1-prob"></div>
+
+      <div id="probList" class="prob-list">
+        <p class="empty-tip">分类后这里会显示 Top-5 类别的概率条形图。</p>
+      </div>
+    </section>
+
+    <section class="card tip-card">
+      <h2>模型说明 · LeNet-5</h2>
+      <ul>
+        <li>Conv 3→6 (5×5) → ReLU → AvgPool 2×2</li>
+        <li>Conv 6→16 (5×5) → ReLU → AvgPool 2×2</li>
+        <li>FC 400→120→84→100，共 100 个细粒度类别</li>
+      </ul>
+    </section>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/classify.js') }}"></script>
+{% endblock %}

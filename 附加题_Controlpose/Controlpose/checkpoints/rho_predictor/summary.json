@@ -1,0 +1,15 @@
+{
+  "best_epoch": 40,
+  "best_val_mse": 0.000553209223185799,
+  "final_val_mae": 0.019649652764201164,
+  "final_val_r2": 0.9015387296676636,
+  "num_params": 269889,
+  "rho_range": [
+    0.0,
+    1.0
+  ],
+  "checkpoints": {
+    "raw_predictor": "./checkpoints/rho_predictor\\rho_predictor_best.pth",
+    "for_cldm": "./checkpoints/rho_predictor\\rho_predictor_for_cldm.pth"
+  }
+}

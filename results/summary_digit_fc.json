@@ -1,0 +1,13 @@
+{
+  "accuracy": 0.9897,
+  "macro_precision": 0.9897,
+  "macro_recall": 0.9896,
+  "macro_f1": 0.9896,
+  "weighted_precision": 0.9897,
+  "weighted_recall": 0.9897,
+  "weighted_f1": 0.9897,
+  "num_samples": 10000,
+  "num_classes": 10,
+  "best_class": "1",
+  "worst_class": "9"
+}
